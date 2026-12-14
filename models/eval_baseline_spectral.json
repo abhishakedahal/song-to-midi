@@ -1,0 +1,900 @@
+{
+  "separation_backend": "hpss",
+  "detection_backend": "spectral",
+  "mean_event_f1": 0.5048,
+  "mean_labeled_f1": 0.249,
+  "mean_classification_accuracy": 0.4022,
+  "genres": [
+    {
+      "genre": "electronic",
+      "gt_bpm": 128.0,
+      "pred_bpm": 129.0,
+      "subdivision": "1/16T",
+      "gt_hits": 126,
+      "pred_hits": 312,
+      "elapsed_sec": 36.18,
+      "midi_bytes": 1960,
+      "metrics": {
+        "event_precision": 0.3992,
+        "event_recall": 0.9794,
+        "event_f1": 0.5672,
+        "labeled_precision": 0.1923,
+        "labeled_recall": 0.4762,
+        "labeled_f1": 0.274,
+        "classification_accuracy_on_matched_onsets": 0.5189,
+        "onset_mae_ms": 6.09,
+        "onset_median_ae_ms": 2.89,
+        "quantized_event_accuracy": 0.5,
+        "velocity_correlation": -0.2277,
+        "note_count_ratio": 2.4762,
+        "bpm_error_abs": 1.0,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 14,
+            "fp": 20,
+            "fn": 18,
+            "precision": 0.4118,
+            "recall": 0.4375,
+            "f1": 0.4242
+          },
+          {
+            "instrument": "snare",
+            "tp": 0,
+            "fp": 28,
+            "fn": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "clap",
+            "tp": 0,
+            "fp": 1,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 45,
+            "fp": 71,
+            "fn": 3,
+            "precision": 0.3879,
+            "recall": 0.9375,
+            "f1": 0.5488
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 1,
+            "fp": 25,
+            "fn": 1,
+            "precision": 0.0385,
+            "recall": 0.5,
+            "f1": 0.0714
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 41,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 42,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "shaker",
+            "tp": 0,
+            "fp": 0,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "hiphop",
+      "gt_bpm": 92.0,
+      "pred_bpm": 92.29,
+      "subdivision": "1/32",
+      "gt_hits": 118,
+      "pred_hits": 395,
+      "elapsed_sec": 9.97,
+      "midi_bytes": 2513,
+      "metrics": {
+        "event_precision": 0.2795,
+        "event_recall": 0.9881,
+        "event_f1": 0.4357,
+        "labeled_precision": 0.2076,
+        "labeled_recall": 0.6949,
+        "labeled_f1": 0.3197,
+        "classification_accuracy_on_matched_onsets": 0.5758,
+        "onset_mae_ms": 7.16,
+        "onset_median_ae_ms": 5.51,
+        "quantized_event_accuracy": 0.7119,
+        "velocity_correlation": 0.0141,
+        "note_count_ratio": 3.3475,
+        "bpm_error_abs": 0.29,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 17,
+            "fp": 24,
+            "fn": 11,
+            "precision": 0.4146,
+            "recall": 0.6071,
+            "f1": 0.4928
+          },
+          {
+            "instrument": "snare",
+            "tp": 6,
+            "fp": 42,
+            "fn": 18,
+            "precision": 0.125,
+            "recall": 0.25,
+            "f1": 0.1667
+          },
+          {
+            "instrument": "clap",
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 59,
+            "fp": 57,
+            "fn": 3,
+            "precision": 0.5086,
+            "recall": 0.9516,
+            "f1": 0.6629
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 0,
+            "fp": 24,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 21,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 41,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 86,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "pop",
+      "gt_bpm": 118.0,
+      "pred_bpm": 117.45,
+      "subdivision": "1/16T",
+      "gt_hits": 114,
+      "pred_hits": 337,
+      "elapsed_sec": 7.42,
+      "midi_bytes": 1974,
+      "metrics": {
+        "event_precision": 0.3024,
+        "event_recall": 1.0,
+        "event_f1": 0.4644,
+        "labeled_precision": 0.1899,
+        "labeled_recall": 0.5614,
+        "labeled_f1": 0.2838,
+        "classification_accuracy_on_matched_onsets": 0.56,
+        "onset_mae_ms": 7.86,
+        "onset_median_ae_ms": 4.74,
+        "quantized_event_accuracy": 0.5702,
+        "velocity_correlation": -0.2331,
+        "note_count_ratio": 2.9561,
+        "bpm_error_abs": 0.55,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 2,
+            "fp": 20,
+            "fn": 22,
+            "precision": 0.0909,
+            "recall": 0.0833,
+            "f1": 0.087
+          },
+          {
+            "instrument": "snare",
+            "tp": 0,
+            "fp": 36,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 62,
+            "fp": 52,
+            "fn": 2,
+            "precision": 0.5439,
+            "recall": 0.9688,
+            "f1": 0.6966
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 0,
+            "fp": 17,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 15,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 58,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 65,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "shaker",
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "rock",
+      "gt_bpm": 124.0,
+      "pred_bpm": 123.0,
+      "subdivision": "1/16T",
+      "gt_hits": 114,
+      "pred_hits": 323,
+      "elapsed_sec": 4.53,
+      "midi_bytes": 1958,
+      "metrics": {
+        "event_precision": 0.29,
+        "event_recall": 0.9853,
+        "event_f1": 0.4482,
+        "labeled_precision": 0.1176,
+        "labeled_recall": 0.3333,
+        "labeled_f1": 0.1739,
+        "classification_accuracy_on_matched_onsets": 0.3407,
+        "onset_mae_ms": 5.12,
+        "onset_median_ae_ms": 3.7,
+        "quantized_event_accuracy": 0.3421,
+        "velocity_correlation": -0.6747,
+        "note_count_ratio": 2.8333,
+        "bpm_error_abs": 1.0,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 7,
+            "fp": 12,
+            "fn": 17,
+            "precision": 0.3684,
+            "recall": 0.2917,
+            "f1": 0.3256
+          },
+          {
+            "instrument": "snare",
+            "tp": 0,
+            "fp": 37,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "clap",
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 31,
+            "fp": 44,
+            "fn": 1,
+            "precision": 0.4133,
+            "recall": 0.9688,
+            "f1": 0.5794
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 0,
+            "fp": 76,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 27,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 40,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 31,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 4,
+            "fn": 32,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "metal",
+      "gt_bpm": 146.0,
+      "pred_bpm": 147.66,
+      "subdivision": "1/16",
+      "gt_hits": 184,
+      "pred_hits": 238,
+      "elapsed_sec": 2.93,
+      "midi_bytes": 1541,
+      "metrics": {
+        "event_precision": 0.5367,
+        "event_recall": 0.95,
+        "event_f1": 0.6859,
+        "labeled_precision": 0.2185,
+        "labeled_recall": 0.2826,
+        "labeled_f1": 0.2464,
+        "classification_accuracy_on_matched_onsets": 0.2824,
+        "onset_mae_ms": 6.92,
+        "onset_median_ae_ms": 3.03,
+        "quantized_event_accuracy": 0.337,
+        "velocity_correlation": 0.0174,
+        "note_count_ratio": 1.2935,
+        "bpm_error_abs": 1.66,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 46,
+            "fp": 2,
+            "fn": 50,
+            "precision": 0.9583,
+            "recall": 0.4792,
+            "f1": 0.6389
+          },
+          {
+            "instrument": "snare",
+            "tp": 0,
+            "fp": 25,
+            "fn": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 0,
+            "fp": 54,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 6,
+            "fp": 79,
+            "fn": 26,
+            "precision": 0.0706,
+            "recall": 0.1875,
+            "f1": 0.1026
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 0,
+            "fn": 32,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "funk",
+      "gt_bpm": 108.0,
+      "pred_bpm": 107.67,
+      "subdivision": "1/16T",
+      "gt_hits": 168,
+      "pred_hits": 335,
+      "elapsed_sec": 3.36,
+      "midi_bytes": 2115,
+      "metrics": {
+        "event_precision": 0.4094,
+        "event_recall": 0.9905,
+        "event_f1": 0.5794,
+        "labeled_precision": 0.3343,
+        "labeled_recall": 0.6667,
+        "labeled_f1": 0.4453,
+        "classification_accuracy_on_matched_onsets": 0.5379,
+        "onset_mae_ms": 7.2,
+        "onset_median_ae_ms": 2.26,
+        "quantized_event_accuracy": 0.6905,
+        "velocity_correlation": -0.0189,
+        "note_count_ratio": 1.994,
+        "bpm_error_abs": 0.33,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 21,
+            "fp": 15,
+            "fn": 11,
+            "precision": 0.5833,
+            "recall": 0.6562,
+            "f1": 0.6176
+          },
+          {
+            "instrument": "snare",
+            "tp": 5,
+            "fp": 26,
+            "fn": 27,
+            "precision": 0.1613,
+            "recall": 0.1562,
+            "f1": 0.1587
+          },
+          {
+            "instrument": "clap",
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 85,
+            "fp": 42,
+            "fn": 9,
+            "precision": 0.6693,
+            "recall": 0.9043,
+            "f1": 0.7692
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 1,
+            "fp": 35,
+            "fn": 7,
+            "precision": 0.0278,
+            "recall": 0.125,
+            "f1": 0.0455
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 22,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 24,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 45,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "genre": "jazz",
+      "gt_bpm": 132.0,
+      "pred_bpm": 99.38,
+      "subdivision": "1/16T",
+      "gt_hits": 90,
+      "pred_hits": 319,
+      "elapsed_sec": 3.03,
+      "midi_bytes": 1820,
+      "metrics": {
+        "event_precision": 0.2143,
+        "event_recall": 1.0,
+        "event_f1": 0.3529,
+        "labeled_precision": 0.0,
+        "labeled_recall": 0.0,
+        "labeled_f1": 0.0,
+        "classification_accuracy_on_matched_onsets": 0.0,
+        "onset_mae_ms": 0.0,
+        "onset_median_ae_ms": 0.0,
+        "quantized_event_accuracy": 0.0222,
+        "velocity_correlation": 0.0,
+        "note_count_ratio": 3.5444,
+        "bpm_error_abs": 32.62,
+        "per_class": [
+          {
+            "instrument": "kick",
+            "tp": 0,
+            "fp": 19,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "snare",
+            "tp": 0,
+            "fp": 50,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "clap",
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "closed_hihat",
+            "tp": 0,
+            "fp": 32,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "pedal_hihat",
+            "tp": 0,
+            "fp": 0,
+            "fn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "open_hihat",
+            "tp": 0,
+            "fp": 120,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "low_tom",
+            "tp": 0,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "mid_tom",
+            "tp": 0,
+            "fp": 25,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "high_tom",
+            "tp": 0,
+            "fp": 39,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "crash",
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "ride",
+            "tp": 0,
+            "fp": 3,
+            "fn": 48,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "instrument": "other_percussion",
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

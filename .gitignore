@@ -1,0 +1,30 @@
+# Python / virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Caches & temporary data
+.cache/
+cache/
+tmp/
+*.tmp
+
+# Large model weights & datasets (never commit weights or copyrighted audio)
+models/weights/*.pt
+models/weights/*.pth
+models/weights/*.onnx
+models/weights/*.ckpt
+models/weights/*.safetensors
+!models/weights/.gitkeep
+data/audio/
+*.wav
+*.mp3
+*.aiff
+*.aif
+*.flac
+*.mid
+!tests/fixtures/*.mid
+

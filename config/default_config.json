@@ -1,0 +1,73 @@
+{
+  "audio": {
+    "target_sample_rate": 44100,
+    "mono_for_analysis": false,
+    "max_duration_seconds": 900,
+    "silence_threshold_db": -55.0,
+    "min_silence_duration_sec": 0.5,
+    "waveform_summary_points": 512
+  },
+  "separation": {
+    "enabled": true,
+    "backend": "demucs",
+    "model_name": "htdemucs",
+    "device": "auto",
+    "segment_seconds": 7.8,
+    "overlap": 0.25,
+    "shifts": 1,
+    "fallback_to_hpss": true,
+    "cache_stems": true,
+    "cache_dir": ".cache/stems"
+  },
+  "music": {
+    "min_bpm": 55.0,
+    "max_bpm": 210.0,
+    "default_time_signature": [4, 4],
+    "track_tempo_changes": true,
+    "tempo_window_bars": 4
+  },
+  "detection": {
+    "backend": "hybrid",
+    "confidence_threshold": 0.28,
+    "min_inter_onset_sec": 0.028,
+    "multi_label": true,
+    "detect_ghost_notes": true,
+    "ghost_note_threshold": 0.18,
+    "crnn_weights_path": "models/weights/drum_crnn_v1.pt"
+  },
+  "quantization": {
+    "subdivision": "auto",
+    "strength": 1.0,
+    "swing_tolerance": 0.18,
+    "preserve_ghost_timing_below_velocity": 38
+  },
+  "midi": {
+    "ticks_per_beat": 480,
+    "default_mode": "single_track",
+    "default_note_duration_beats": 0.25,
+    "velocity_curve_gamma": 0.9,
+    "min_velocity": 12,
+    "max_velocity": 127,
+    "deduplicate_window_ticks": 12,
+    "gm_mapping": {
+      "kick": 36,
+      "snare": 38,
+      "clap": 39,
+      "closed_hihat": 42,
+      "pedal_hihat": 44,
+      "open_hihat": 46,
+      "low_tom": 45,
+      "mid_tom": 47,
+      "high_tom": 50,
+      "crash": 49,
+      "ride": 51,
+      "shaker": 70,
+      "other_percussion": 56
+    }
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8742
+  }
+}
+

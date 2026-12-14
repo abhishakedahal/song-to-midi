@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Drum Transcriber — Ableton Live Review Studio</title>
+  <style>
+    :root {
+      --bg: #18181b;
+      --panel: #222227;
+      --panel-2: #2b2b32;
+      --border: #3a3a44;
+      --text: #e4e4e7;
+      --muted: #a1a1aa;
+      --accent: #ff764d;
+      --accent-2: #38bdf8;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: #121215;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: #22543d; }
+    .badge.run { color: var(--accent); border-color: #7c2d12; }
+    .badge.err { color: var(--err); border-color: #7f1d1d; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 12px;
+      padding: 12px;
+      min-height: calc(100vh - 46px);
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 7px 0 3px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 6px 8px;
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    input[type="file"] { width: 100%; font-size: 11px; color: var(--muted); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    button:hover { border-color: #636374; }
+    button.primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+    button.primary:hover { filter: brightness(1.08); }
+    button.secondary { background: #1e3a4c; border-color: #2c5b78; color: #bae6fd; }
+    button.danger { background: #451a1a; border-color: #7f1d1d; color: #fecaca; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #121215;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .stat { font-size: 12px; }
+    .stat strong { color: var(--accent-2); font-weight: 600; }
+
+    .canvas-wrap {
+      background: #131317;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    canvas { display: block; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .hint { font-size: 11px; color: var(--muted); }
+    .sections-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .sec-pill {
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: 1fr 64px;
+      gap: 4px 8px;
+      align-items: center;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AI Drum Transcriber <span style="color: var(--accent);">for Ableton Live</span></h1>
+    </div>
+    <div>
+      <span id="healthBadge" class="badge">Connecting...</span>
+      <span id="stateBadge" class="badge">idle</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside>
+      <div class="card">
+        <h2>1. Audio Input</h2>
+        <label>Upload Audio (WAV, MP3, AIFF)</label>
+        <input id="fileInput" type="file" accept=".wav,.mp3,.aiff,.aif,.flac,.ogg" />
+        <label>Or Local File Path</label>
+        <input id="pathInput" type="text" placeholder="C:\path\to\song.wav" />
+
+        <div class="row">
+          <div>
+            <label>Separation</label>
+            <select id="sepBackend">
+              <option value="demucs">Demucs (htdemucs)</option>
+              <option value="hpss">HPSS (Fast Fallback)</option>
+              <option value="none">Direct Audio</option>
+            </select>
+          </div>
+          <div>
+            <label>Detector</label>
+            <select id="detBackend">
+              <option value="hybrid">Hybrid (CRNN+Spec)</option>
+              <option value="crnn">PyTorch CRNN</option>
+              <option value="spectral">Spectral Acoustic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>BPM Override</label>
+            <input id="bpmOverride" type="number" step="0.1" placeholder="Auto" />
+          </div>
+          <div>
+            <label>Confidence</label>
+            <input id="confInput" type="number" step="0.05" min="0.1" max="0.95" value="0.28" />
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+          <input id="ghostCheck" type="checkbox" checked /> Detect ghost notes
+        </label>
+
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button id="analyzeBtn" class="primary" style="flex:1;">Analyse Audio</button>
+        </div>
+
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <div id="statusMsg" class="hint">Ready to analyse WAV, MP3, or AIFF.</div>
+      </div>
+
+      <div class="card">
+        <h2>2. Grid & Quantisation</h2>
+        <div class="row">
+          <div>
+            <label>Tempo (BPM)</label>
+            <input id="editBpm" type="number" step="0.1" value="120" />
+          </div>
+          <div>
+            <label>Time Sig</label>
+            <select id="editTs">
+              <option value="4/4">4/4</option>
+              <option value="3/4">3/4</option>
+              <option value="6/8">6/8</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Subdivision</label>
+            <select id="editSubdiv">
+              <option value="auto">Auto</option>
+              <option value="1/4">1/4</option>
+              <option value="1/8">1/8</option>
+              <option value="1/16">1/16</option>
+              <option value="1/32">1/32</option>
+              <option value="1/8T">1/8T (Triplet)</option>
+              <option value="1/16T">1/16T (Triplet)</option>
+            </select>
+          </div>
+          <div>
+            <label>Quantise Strength</label>
+            <select id="editStrength">
+              <option value="1.0">100% (Grid)</option>
+              <option value="0.75">75% (Tight)</option>
+              <option value="0.5">50% (Moderate)</option>
+              <option value="0.0">0% (Raw Timing)</option>
+            </select>
+          </div>
+        </div>
+        <button id="requantizeBtn" style="width:100%;margin-top:9px;" disabled>Apply Grid Without Re-Analysing</button>
+      </div>
+
+      <div class="card">
+        <h2>3. Selected Hit Editor</h2>
+        <div id="hitEditorEmpty" class="hint">Click a drum hit in the grid to inspect/edit, or click an empty row to add a hit. Shift+click deletes.</div>
+        <div id="hitEditorForm" style="display:none;">
+          <label>Instrument</label>
+          <select id="hitInstrument"></select>
+          <div class="row">
+            <div>
+              <label>Velocity (1–127)</label>
+              <input id="hitVelocity" type="number" min="1" max="127" />
+            </div>
+            <div>
+              <label>Time (sec)</label>
+              <input id="hitTime" type="number" step="0.005" min="0" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <button id="saveHitBtn" class="secondary">Update Hit</button>
+            <button id="deleteHitBtn" class="danger">Delete Hit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Ableton MIDI Export</h2>
+        <div class="row">
+          <button id="exportSingleBtn" class="primary" disabled>Export Single Track</button>
+          <button id="exportSepBtn" class="secondary" disabled>Export Separate</button>
+        </div>
+        <button id="exportLibraryBtn" style="width:100%;margin-top:6px;" disabled>Send to Ableton User Library (Live Lite)</button>
+        <div id="libraryExportMsg" class="hint" style="margin-top:4px;"></div>
+        <details style="margin-top:8px;">
+          <summary style="cursor:pointer;font-size:11px;color:var(--muted);">Custom GM MIDI Note Mapping</summary>
+          <div id="mappingGrid" class="mapping-grid" style="margin-top:6px;"></div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Main Transcription Review Area -->
+    <main>
+      <div class="stats-bar">
+        <div class="stat">BPM: <strong id="statBpm">—</strong></div>
+        <div class="stat">Time Sig: <strong id="statTs">—</strong></div>
+        <div class="stat">Bars: <strong id="statBars">—</strong></div>
+        <div class="stat">Subdivision: <strong id="statSub">—</strong></div>
+        <div class="stat">Detected Hits: <strong id="statHits">0</strong></div>
+        <div class="stat">Separation: <strong id="statSep">—</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <button id="playPreviewBtn" class="secondary" disabled>Play Audio + Drum Preview</button>
+        <button id="stopPreviewBtn" disabled>Stop</button>
+        <label style="display:inline-flex;align-items:center;gap:5px;margin:0;">
+          <input id="playAudioChk" type="checkbox" checked /> Original Mix
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:5px;margin:0;">
+          <input id="playSynthChk" type="checkbox" checked /> Transcribed Drum Synth
+        </label>
+        <span class="hint">Click grid to add • Click hit to edit • Shift+Click to delete</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="waveformCanvas" width="1100" height="105"></canvas>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="pianoRollCanvas" width="1100" height="390"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Detected Song Arrangement Sections</h2>
+        <div id="sectionsList" class="sections-list"><span class="hint">Run analysis to inspect song patterns & fills.</span></div>
+        <div id="warningsBox" class="hint" style="margin-top:8px;color:var(--warn);"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DRUM_CLASSES = [
+      "crash", "ride", "open_hihat", "pedal_hihat", "closed_hihat",
+      "high_tom", "mid_tom", "low_tom", "shaker", "other_percussion",
+      "clap", "snare", "kick"
+    ];
+    const CLASS_COLORS = {
+      kick: "#ef4444", snare: "#3b82f6", clap: "#a855f7",
+      closed_hihat: "#eab308", pedal_hihat: "#ca8a04", open_hihat: "#facc15",
+      low_tom: "#fb923c", mid_tom: "#f97316", high_tom: "#fdba74",
+      crash: "#22d3ee", ride: "#06b6d4", shaker: "#4ade80", other_percussion: "#94a3b8"
+    };
+
+    let currentJobId = null;
+    let currentResult = null;
+    let selectedHitId = null;
+    let pollTimer = null;
+    let audioCtx = null;
+    let audioEl = null;
+    let playbackStartCtxTime = 0;
+    let animFrame = null;
+    let scheduledTimers = [];
+
+    const el = (id) => document.getElementById(id);
+
+    // Populate instrument dropdown
+    DRUM_CLASSES.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c.replace("_", " ");
+      el("hitInstrument").appendChild(opt);
+    });
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        const badge = el("healthBadge");
+        badge.textContent = data.cuda_available ? "Engine Ready (CUDA)" : "Engine Ready (CPU)";
+        badge.className = "badge ok";
+      } catch {
+        el("healthBadge").textContent = "Engine Offline";
+        el("healthBadge").className = "badge err";
+      }
+    }
+    checkHealth();
+
+    function setStateBadge(state) {
+      const b = el("stateBadge");
+      b.textContent = state;
+      b.className = "badge " + (state === "completed" ? "ok" : state === "error" ? "err" : state === "idle" ? "" : "run");
+    }
+
+    el("analyzeBtn").addEventListener("click", async () => {
+      const file = el("fileInput").files[0];
+      const pathStr = el("pathInput").value.trim();
+      if (!file && !pathStr) {
+        alert("Please select an audio file or enter a local file path.");
+        return;
+      }
+
+      el("analyzeBtn").disabled = true;
+      setStateBadge("loading_audio");
+      el("progressFill").style.width = "5%";
+
+      try {
+        let resp;
+        if (file) {
+          const fd = new FormData();
+          fd.append("file", file);
+          if (el("bpmOverride").value) fd.append("bpm", el("bpmOverride").value);
+          fd.append("separation_backend", el("sepBackend").value);
+          fd.append("detection_backend", el("detBackend").value);
+          fd.append("confidence_threshold", el("confInput").value);
+          resp = await fetch("/api/jobs/upload", { method: "POST", body: fd });
+        } else {
+          const payload = {
+            file_path: pathStr,
+            bpm: el("bpmOverride").value ? parseFloat(el("bpmOverride").value) : null,
+            separation_backend: el("sepBackend").value,
+            detection_backend: el("detBackend").value,
+            confidence_threshold: parseFloat(el("confInput").value),
+            detect_ghost_notes: el("ghostCheck").checked,
+          };
+          resp = await fetch("/api/jobs/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        }
+        if (!resp.ok) {
+          const err = await resp.json();
+          throw new Error(err.detail || "Failed to start analysis");
+        }
+        const data = await resp.json();
+        currentJobId = data.job_id;
+        pollJob();
+      } catch (e) {
+        setStateBadge("error");
+        el("statusMsg").textContent = e.message;
+        el("analyzeBtn").disabled = false;
+      }
+    });
+
+    function pollJob() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        if (!currentJobId) return;
+        const stRes = await fetch(`/api/jobs/${currentJobId}/status`);
+        const st = await stRes.json();
+        setStateBadge(st.state);
+        el("progressFill").style.width = `${Math.round(st.progress * 100)}%`;
+        el("statusMsg").textContent = st.message;
+
+        if (st.state === "completed") {
+          clearInterval(pollTimer);
+          el("analyzeBtn").disabled = false;
+          await loadResult();
+        } else if (st.state === "error") {
+          clearInterval(pollTimer);
+          el("analyzeBtn").disabled = false;
+        }
+      }, 450);
+    }
+
+    async function loadResult() {
+      const res = await fetch(`/api/jobs/${currentJobId}/result`);
+      currentResult = await res.json();
+      renderAll();
+      el("requantizeBtn").disabled = false;
+      el("exportSingleBtn").disabled = false;
+      el("exportSepBtn").disabled = false;
+      el("exportLibraryBtn").disabled = false;
+      el("playPreviewBtn").disabled = false;
+      el("stopPreviewBtn").disabled = false;
+    }
+
+    function renderAll() {
+      if (!currentResult) return;
+      const g = currentResult.musical_grid;
+      el("statBpm").textContent = g.bpm;
+      el("statTs").textContent = `${g.time_signature[0]}/${g.time_signature[1]}`;
+      el("statBars").textContent = g.bars.length;
+      el("statSub").textContent = g.subdivision;
+      el("statHits").textContent = currentResult.events.length;
+      el("statSep").textContent = currentResult.separation_backend + (currentResult.separation_used_fallback ? " (fallback)" : "");
+
+      el("editBpm").value = g.bpm;
+      el("editTs").value = `${g.time_signature[0]}/${g.time_signature[1]}`;
+      el("editSubdiv").value = g.subdivision;
+
+      renderMappingEditor();
+      renderSections();
+      drawWaveform(0);
+      drawPianoRoll(0);
+    }
+
+    function renderMappingEditor() {
+      const box = el("mappingGrid");
+      box.innerHTML = "";
+      const map = currentResult.midi_mapping || {};
+      DRUM_CLASSES.forEach((cls) => {
+        const lbl = document.createElement("span");
+        lbl.textContent = cls;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = 0; inp.max = 127;
+        inp.value = map[cls] ?? 36;
+        inp.addEventListener("change", () => {
+          currentResult.midi_mapping[cls] = parseInt(inp.value, 10);
+        });
+        box.appendChild(lbl);
+        box.appendChild(inp);
+      });
+    }
+
+    function renderSections() {
+      const box = el("sectionsList");
+      box.innerHTML = "";
+      (currentResult.sections || []).forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "sec-pill";
+        const fills = s.fill_bars && s.fill_bars.length ? ` • fills: bars ${s.fill_bars.map(b => b + 1).join(",")}` : "";
+        div.textContent = `${s.label} (Bars ${s.start_bar + 1}–${s.end_bar + 1}${fills})`;
+        box.appendChild(div);
+      });
+      el("warningsBox").textContent = (currentResult.warnings || []).join(" | ");
+    }
+
+    function getCanvasWidth() {
+      const dur = currentResult ? currentResult.metadata.duration_seconds : 10;
+      return Math.max(960, Math.round(dur * 110));
+    }
+
+    function drawWaveform(playheadSec) {
+      const canvas = el("waveformCanvas");
+      const width = getCanvasWidth();
+      canvas.width = width;
+      const ctx = canvas.getContext("2d");
+      const h = canvas.height;
+      ctx.fillStyle = "#131317";
+      ctx.fillRect(0, 0, width, h);
+      if (!currentResult) return;
+
+      const peaks = currentResult.metadata.waveform_peaks || [];
+      const dur = currentResult.metadata.duration_seconds;
+
+      // Silence highlights
+      (currentResult.metadata.silence_regions || []).forEach((sr) => {
+        const x1 = (sr.start_seconds / dur) * width;
+        const x2 = (sr.end_seconds / dur) * width;
+        ctx.fillStyle = "rgba(248, 113, 113, 0.14)";
+        ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
+      });
+
+      // Waveform bars
+      ctx.fillStyle = "#38bdf8";
+      const mid = h / 2;
+      for (let i = 0; i < peaks.length; i++) {
+        const x = (i / Math.max(1, peaks.length)) * width;
+        const barH = peaks[i] * (h * 0.44);
+        ctx.fillRect(x, mid - barH, Math.max(1, width / peaks.length), barH * 2);
+      }
+
+      // Bar lines
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      currentResult.musical_grid.bars.forEach((b) => {
+        const x = (b.start_seconds / dur) * width;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      });
+
+      if (playheadSec > 0) {
+        const px = (playheadSec / dur) * width;
+        ctx.strokeStyle = "#ff764d";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+        ctx.lineWidth = 1;
+      }
+    }
+
+    function drawPianoRoll(playheadSec) {
+      const canvas = el("pianoRollCanvas");
+      const width = getCanvasWidth();
+      canvas.width = width;
+      const ctx = canvas.getContext("2d");
+      const h = canvas.height;
+      const labelW = 115;
+      const rowH = h / DRUM_CLASSES.length;
+      ctx.fillStyle = "#131317";
+      ctx.fillRect(0, 0, width, h);
+
+      // Alternating rows + labels
+      DRUM_CLASSES.forEach((cls, idx) => {
+        const y = idx * rowH;
+        ctx.fillStyle = idx % 2 === 0 ? "#18181d" : "#141418";
+        ctx.fillRect(labelW, y, width - labelW, rowH);
+        ctx.fillStyle = "#1f1f26";
+        ctx.fillRect(0, y, labelW, rowH);
+        ctx.strokeStyle = "#26262f";
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+
+        ctx.fillStyle = CLASS_COLORS[cls] || "#e4e4e7";
+        ctx.font = "11px sans-serif";
+        ctx.fillText(cls.replace("_", " "), 8, y + rowH * 0.65);
+      });
+
+      if (!currentResult) return;
+      const dur = currentResult.metadata.duration_seconds;
+      const gridW = width - labelW;
+
+      // Beat & bar gridlines
+      (currentResult.musical_grid.beat_times || []).forEach((bt) => {
+        const x = labelW + (bt / dur) * gridW;
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      });
+      (currentResult.musical_grid.bars || []).forEach((b) => {
+        const x = labelW + (b.start_seconds / dur) * gridW;
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        ctx.fillStyle = "#a1a1aa";
+        ctx.fillText(`B${b.bar_index + 1}`, x + 3, 11);
+      });
+
+      // Drum hit rectangles
+      currentResult.events.forEach((ev) => {
+        const row = DRUM_CLASSES.indexOf(ev.instrument);
+        if (row < 0) return;
+        const t = ev.quantized_time_seconds ?? ev.time_seconds;
+        const x = labelW + (t / dur) * gridW;
+        const w = Math.max(6, ((ev.duration_seconds || 0.1) / dur) * gridW);
+        const y = row * rowH + 3;
+        const rectH = rowH - 6;
+
+        ctx.globalAlpha = 0.35 + 0.65 * (ev.velocity / 127);
+        ctx.fillStyle = CLASS_COLORS[ev.instrument] || "#ff764d";
+        ctx.fillRect(x, y, w, rectH);
+        ctx.globalAlpha = 1.0;
+
+        if (ev.id === selectedHitId) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - 1, y - 1, w + 2, rectH + 2);
+          ctx.lineWidth = 1;
+        }
+      });
+
+      if (playheadSec > 0) {
+        const px = labelW + (playheadSec / dur) * gridW;
+        ctx.strokeStyle = "#ff764d";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+        ctx.lineWidth = 1;
+      }
+    }
+
+    // Interactive editing on Piano Roll
+    el("pianoRollCanvas").addEventListener("click", async (e) => {
+      if (!currentResult) return;
+      const canvas = el("pianoRollCanvas");
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const labelW = 115;
+      if (x < labelW) return;
+
+      const rowH = canvas.height / DRUM_CLASSES.length;
+      const row = Math.floor(y / rowH);
+      const cls = DRUM_CLASSES[row];
+      const dur = currentResult.metadata.duration_seconds;
+      const gridW = canvas.width - labelW;
+      const clickTime = ((x - labelW) / gridW) * dur;
+
+      // Find nearest hit on this row within 60ms
+      let foundIdx = -1;
+      let bestDist = 0.06;
+      currentResult.events.forEach((ev, idx) => {
+        if (ev.instrument !== cls) return;
+        const t = ev.quantized_time_seconds ?? ev.time_seconds;
+        const d = Math.abs(t - clickTime);
+        if (d < bestDist) {
+          bestDist = d;
+          foundIdx = idx;
+        }
+      });
+
+      if (foundIdx >= 0) {
+        if (e.shiftKey) {
+          currentResult.events.splice(foundIdx, 1);
+          selectedHitId = null;
+          await syncEvents();
+        } else {
+          const hit = currentResult.events[foundIdx];
+          selectedHitId = hit.id;
+          el("hitEditorEmpty").style.display = "none";
+          el("hitEditorForm").style.display = "block";
+          el("hitInstrument").value = hit.instrument;
+          el("hitVelocity").value = hit.velocity;
+          el("hitTime").value = (hit.quantized_time_seconds ?? hit.time_seconds).toFixed(4);
+          drawPianoRoll(0);
+        }
+      } else {
+        // Add a new hit at clickTime
+        const newHit = {
+          id: "u_" + Math.random().toString(16).slice(2, 10),
+          instrument: cls,
+          time_seconds: Math.max(0, clickTime),
+          confidence: 1.0,
+          velocity: 100,
+          duration_seconds: 0.12,
+          is_ghost: false,
+        };
+        currentResult.events.push(newHit);
+        selectedHitId = newHit.id;
+        await syncEvents();
+      }
+    });
+
+    el("saveHitBtn").addEventListener("click", async () => {
+      if (!currentResult || !selectedHitId) return;
+      const hit = currentResult.events.find((h) => h.id === selectedHitId);
+      if (!hit) return;
+      hit.instrument = el("hitInstrument").value;
+      hit.velocity = parseInt(el("hitVelocity").value, 10);
+      hit.time_seconds = parseFloat(el("hitTime").value);
+      await syncEvents();
+    });
+
+    el("deleteHitBtn").addEventListener("click", async () => {
+      if (!currentResult || !selectedHitId) return;
+      currentResult.events = currentResult.events.filter((h) => h.id !== selectedHitId);
+      selectedHitId = null;
+      el("hitEditorForm").style.display = "none";
+      el("hitEditorEmpty").style.display = "block";
+      await syncEvents();
+    });
+
+    async function syncEvents() {
+      const payload = {
+        events: currentResult.events.map((h) => ({
+          id: h.id,
+          instrument: h.instrument,
+          time_seconds: h.time_seconds,
+          confidence: h.confidence ?? 1.0,
+          velocity: h.velocity,
+          duration_seconds: h.duration_seconds ?? 0.12,
+          is_ghost: !!h.is_ghost,
+        })),
+      };
+      const res = await fetch(`/api/jobs/${currentJobId}/events`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      currentResult = await res.json();
+      renderAll();
+    }
+
+    el("requantizeBtn").addEventListener("click", async () => {
+      if (!currentJobId) return;
+      const [num, den] = el("editTs").value.split("/").map((x) => parseInt(x, 10));
+      const res = await fetch(`/api/jobs/${currentJobId}/requantize`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bpm: parseFloat(el("editBpm").value),
+          time_signature: [num, den],
+          subdivision: el("editSubdiv").value,
+          quantization_strength: parseFloat(el("editStrength").value),
+          midi_mapping: currentResult.midi_mapping,
+        }),
+      });
+      currentResult = await res.json();
+      renderAll();
+    });
+
+    async function downloadMidi(mode) {
+      if (!currentJobId) return;
+      const res = await fetch(`/api/jobs/${currentJobId}/export`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, midi_mapping: currentResult.midi_mapping }),
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentResult.metadata.file_name.replace(/\.[^.]+$/, "")}_${mode}.mid`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    el("exportSingleBtn").addEventListener("click", () => downloadMidi("single_track"));
+    el("exportSepBtn").addEventListener("click", () => downloadMidi("separate_tracks"));
+    el("exportLibraryBtn").addEventListener("click", async () => {
+      if (!currentJobId) return;
+      const res = await fetch(`/api/jobs/${currentJobId}/export-to-library`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "single_track", midi_mapping: currentResult.midi_mapping }),
+      });
+      const data = await res.json();
+      el("libraryExportMsg").textContent = res.ok
+        ? `Saved to Ableton User Library: ${data.file_name}`
+        : (data.detail || "Export failed");
+    });
+
+    // Simple WebAudio Drum Synth Preview + Synchronized Audio Playback
+    function triggerSynthDrum(instrument, when, vel) {
+      if (!audioCtx) return;
+      const gainVal = (vel / 127) * 0.45;
+      const gain = audioCtx.createGain();
+      gain.connect(audioCtx.destination);
+
+      if (instrument === "kick" || instrument.endsWith("tom")) {
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        const f0 = instrument === "kick" ? 135 : instrument === "low_tom" ? 95 : instrument === "mid_tom" ? 140 : 195;
+        osc.frequency.setValueAtTime(f0, when);
+        osc.frequency.exponentialRampToValueAtTime(instrument === "kick" ? 45 : f0 * 0.65, when + 0.12);
+        gain.gain.setValueAtTime(gainVal, when);
+        gain.gain.exponentialRampToValueAtTime(0.001, when + 0.22);
+        osc.connect(gain);
+        osc.start(when);
+        osc.stop(when + 0.23);
+      } else {
+        // Noise burst for snare / clap / hats / cymbals
+        const dur = instrument === "crash" || instrument === "ride" ? 0.35 : instrument === "open_hihat" ? 0.22 : 0.08;
+        const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = instrument === "snare" || instrument === "clap" ? "bandpass" : "highpass";
+        filter.frequency.value = instrument === "snare" ? 1800 : instrument === "clap" ? 2400 : 6500;
+        gain.gain.setValueAtTime(gainVal * 0.6, when);
+        gain.gain.exponentialRampToValueAtTime(0.001, when + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        src.start(when);
+      }
+    }
+
+    function stopPreview() {
+      if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+      scheduledTimers.forEach(clearTimeout);
+      scheduledTimers = [];
+      if (animFrame) cancelAnimationFrame(animFrame);
+      drawWaveform(0);
+      drawPianoRoll(0);
+    }
+
+    el("stopPreviewBtn").addEventListener("click", stopPreview);
+
+    el("playPreviewBtn").addEventListener("click", async () => {
+      if (!currentResult || !currentJobId) return;
+      stopPreview();
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      if (el("playAudioChk").checked) {
+        audioEl = new Audio(`/api/jobs/${currentJobId}/audio`);
+        audioEl.play();
+      }
+      const t0 = audioCtx.currentTime + 0.05;
+      playbackStartCtxTime = t0;
+
+      if (el("playSynthChk").checked) {
+        currentResult.events.forEach((ev) => {
+          const hitT = ev.quantized_time_seconds ?? ev.time_seconds;
+          const delayMs = Math.max(0, (hitT - 0.15) * 1000);
+          const tid = setTimeout(() => {
+            triggerSynthDrum(ev.instrument, t0 + hitT, ev.velocity);
+          }, delayMs);
+          scheduledTimers.push(tid);
+        });
+      }
+
+      const dur = currentResult.metadata.duration_seconds;
+      const tick = () => {
+        const pos = audioCtx.currentTime - playbackStartCtxTime;
+        if (pos <= dur) {
+          drawWaveform(pos);
+          drawPianoRoll(pos);
+          animFrame = requestAnimationFrame(tick);
+        } else {
+          stopPreview();
+        }
+      };
+      animFrame = requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
+
